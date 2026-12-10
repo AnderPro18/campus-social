@@ -336,10 +336,46 @@
     font-size: 13px;
   }
 
+  .text-muted {
+    color: var(--text-secondary) !important;
+  }
+
   textarea {
     @include m.neu-inset(var(--r-md));
     border: 1px solid transparent !important;
     resize: none;
+    color: var(--text-primary);
+
+    &:focus {
+      color: var(--text-primary);
+    }
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+  }
+
+
+  .comment-item {
+    @include m.neu-flat(var(--r-md));
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+    textarea {
+    @include m.neu-inset(var(--r-md));
+    border: 1px solid transparent !important;
+    resize: none;
+    color: var(--text-primary);
+
+    &:focus {
+      color: var(--text-primary);
+    }
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
   }
 }
 
