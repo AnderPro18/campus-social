@@ -8,6 +8,9 @@ import {
   signInWithEmailAndPassword,
   updateProfile,
   getRedirectResult,
+  EmailAuthProvider,
+  linkWithCredential,
+  reauthenticateWithPopup,
   signOut,
   user,
   authState,
@@ -125,6 +128,32 @@ export class AuthService {
     return signInWithEmailAndPassword(this.auth, email, password);
   }
 
+  /** true si la cuenta ya tiene el proveedor correo/contraseña vinculado */
+  get hasPasswordProvider(): boolean {
+    return !!this.auth.currentUser?.providerData.some(p => p.providerId === 'password');
+  }
+
+  /**
+   * Agrega correo/contraseña a la cuenta actual (p. ej. creada con Microsoft).
+   * Firebase exige un login reciente para vincular, así que primero se
+   * reautentica con Microsoft. IMPORTANTE: llamar directo desde un click
+   * (el popup debe abrirse antes de cualquier await, o el navegador lo bloquea).
+   */
+  async linkPasswordToCurrentUser(password: string) {
+    const user = this.auth.currentUser;
+    if (!user) throw new Error('No hay sesión activa');
+
+    const email = user.email ?? user.providerData.find(p => !!p.email)?.email;
+    if (!email) throw new Error('Tu cuenta no tiene un correo asociado.');
+
+    const provider = new OAuthProvider('microsoft.com');
+    provider.setCustomParameters({ prompt: 'select_account', login_hint: email });
+    await reauthenticateWithPopup(user, provider);
+
+    const credential = EmailAuthProvider.credential(email, password);
+    return linkWithCredential(user, credential);
+  }
+
   getEmailAuthErrorMessage(error: unknown): string {
     const code =
       typeof error === 'object' && error !== null && 'code' in error &&
@@ -162,6 +191,25 @@ export class AuthService {
       case 'auth/user-not-found':
       case 'auth/wrong-password':
         message = 'El correo o la contraseña son incorrectos.';
+        break;
+      case 'auth/requires-recent-login':
+        message = 'Por seguridad, vuelve a confirmar tu identidad con Microsoft e inténtalo otra vez.';
+        break;
+      case 'auth/user-mismatch':
+        message = 'Elegiste una cuenta de Microsoft distinta a la que tiene la sesión abierta.';
+        break;
+      case 'auth/provider-already-linked':
+        message = 'Esta cuenta ya tiene una contraseña. Puedes iniciar sesión con correo y contraseña.';
+        break;
+      case 'auth/credential-already-in-use':
+        message = 'Ese correo ya está asociado a otra cuenta.';
+        break;
+      case 'auth/popup-closed-by-user':
+      case 'auth/cancelled-popup-request':
+        message = 'Cerraste la ventana de Microsoft antes de terminar. Inténtalo de nuevo.';
+        break;
+      case 'auth/popup-blocked':
+        message = 'El navegador bloqueó la ventana de Microsoft. Permite las ventanas emergentes e inténtalo de nuevo.';
         break;
       case 'auth/too-many-requests':
         message = 'Hubo demasiados intentos. Espera un momento y vuelve a intentarlo.';
