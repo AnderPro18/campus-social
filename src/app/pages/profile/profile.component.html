@@ -123,6 +123,53 @@
     </form>
   </div>
 
+  <!-- ================= SEGURIDAD ================= -->
+  <div class="card">
+    <h3>Contraseña</h3>
+
+    <p *ngIf="passwordError" class="profile-feedback error" role="alert">{{ passwordError }}</p>
+    <p *ngIf="passwordNotice" class="profile-feedback success" role="status">{{ passwordNotice }}</p>
+
+    <p *ngIf="!canCreatePassword && !passwordNotice" class="text-muted">
+      Tu cuenta ya tiene contraseña. Puedes entrar con correo y contraseña o con Microsoft.
+    </p>
+
+    <form *ngIf="canCreatePassword" class="edit-form" #passwordForm="ngForm" (ngSubmit)="createPassword()">
+      <p class="text-muted">
+        Tu cuenta usa Microsoft. Crea una contraseña para poder entrar también con
+        <strong>{{ user?.email }}</strong>. Te pediremos confirmar tu identidad con Microsoft.
+      </p>
+
+      <label for="newPassword">Nueva contraseña</label>
+      <input
+        id="newPassword"
+        name="newPassword"
+        type="password"
+        [(ngModel)]="newPassword"
+        required
+        minlength="6"
+        autocomplete="new-password"
+      >
+
+      <label for="confirmNewPassword">Confirmar contraseña</label>
+      <input
+        id="confirmNewPassword"
+        name="confirmNewPassword"
+        type="password"
+        [(ngModel)]="confirmNewPassword"
+        required
+        minlength="6"
+        autocomplete="new-password"
+      >
+
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn-save" type="submit" [disabled]="passwordSaving || passwordForm.invalid">
+          {{ passwordSaving ? 'Guardando...' : 'Crear contraseña' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
   <!-- ================= ACTIVIDAD ================= -->
   <div class="card">
     <h3>Actividad</h3>

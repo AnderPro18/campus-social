@@ -71,6 +71,18 @@ export class ProfileComponent {
   profileError = '';
   profileNotice = '';
 
+  // CONTRASEÑA (vincular correo/contraseña a una cuenta de Microsoft)
+  newPassword = '';
+  confirmNewPassword = '';
+  passwordSaving = false;
+  passwordError = '';
+  passwordNotice = '';
+  passwordLinked = false;
+
+  get canCreatePassword(): boolean {
+    return !this.passwordLinked && !this.auth.hasPasswordProvider;
+  }
+
   private savedProfile = {
     displayName: '',
     bio: '',
@@ -149,6 +161,36 @@ export class ProfileComponent {
   // =============================
   // PERFIL
   // =============================
+  async createPassword() {
+    this.passwordError = '';
+    this.passwordNotice = '';
+
+    if (this.newPassword.length < 6) {
+      this.passwordError = 'La contraseña debe tener al menos 6 caracteres.';
+      return;
+    }
+    if (this.newPassword !== this.confirmNewPassword) {
+      this.passwordError = 'Las contraseñas no coinciden.';
+      return;
+    }
+
+    this.passwordSaving = true;
+    try {
+      await this.auth.linkPasswordToCurrentUser(this.newPassword);
+      this.passwordLinked = true;
+      this.newPassword = '';
+      this.confirmNewPassword = '';
+      this.passwordNotice = 'Listo. Ahora puedes iniciar sesión con tu correo y esta contraseña.';
+    } catch (err: unknown) {
+      console.error(err);
+      this.passwordError = err instanceof Error && !('code' in err)
+        ? err.message
+        : this.auth.getEmailAuthErrorMessage(err);
+    } finally {
+      this.passwordSaving = false;
+    }
+  }
+
   async loadUserProfile() {
     if (!this.user) return;
     this.profileLoading = true;
