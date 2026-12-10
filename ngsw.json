@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796918058883,
+  "timestamp": 1796919172272,
   "index": "/campus-social/index.html",
   "assetGroups": [
     {
@@ -26,7 +26,7 @@
         "/campus-social/chunk-UERFYBH5.js",
         "/campus-social/chunk-YFTLQ36L.js",
         "/campus-social/index.html",
-        "/campus-social/main-2OXNK44U.js",
+        "/campus-social/main-MBYSGXXU.js",
         "/campus-social/polyfills-5FDKUQTZ.js",
         "/campus-social/scripts-3XTIANUT.js",
         "/campus-social/styles-DJMI6JCE.css"
@@ -72,8 +72,8 @@
     "/campus-social/chunk-SKPMLSVJ.js": "33f134068ecb1b5147c534d6d06a842c01884e26",
     "/campus-social/chunk-UERFYBH5.js": "f55b93ef9ab1d1ef83b16e41ebf189c2830eec7a",
     "/campus-social/chunk-YFTLQ36L.js": "ae86075ecce020db93b0e64938d116fb77ee22c5",
-    "/campus-social/index.html": "5b314e03dfa6ef38e362c8dcd6e0f94d7dac80e4",
-    "/campus-social/main-2OXNK44U.js": "bf690e8814d15b1cf3701ef3ccc568ec2c88c040",
+    "/campus-social/index.html": "7de9b15c962d5e0a240581d8b969b579e99b610e",
+    "/campus-social/main-MBYSGXXU.js": "aa7b0c105ba1bb30a0db785b9f7d3c4cea13ee6b",
     "/campus-social/media/bootstrap-icons-CVBWLLHT.woff2": "b441fcff939e24fa0906a37b7788788b9fddbb68",
     "/campus-social/media/bootstrap-icons-VQNJTM6Q.woff": "762010c79b4a05e1131fc8fb3b1aeff324d8033f",
     "/campus-social/media/login-bg-ICNS7W5X.png": "f305efff2f2080f2a2f2e37e71b41e8f70acf796",
